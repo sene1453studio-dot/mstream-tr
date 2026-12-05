@@ -21,21 +21,21 @@ const TrendingSidebar = ({
             className={`time-toggle-btn ${timeWindow === "week" ? "active" : ""}`}
             onClick={() => onTimeWindowToggle("week")}
           >
-            This Week
+            Bu Hafta
           </button>
           <button
             type="button"
             className={`time-toggle-btn ${timeWindow === "day" ? "active" : ""}`}
             onClick={() => onTimeWindowToggle("day")}
           >
-            Today
+            Bugün
           </button>
         </div>
       </div>
 
       <div className="trending-columns">
         <div className="trending-column">
-          <h3 className="column-title">Trending Movies</h3>
+          <h3 className="column-title">Trend Filmler</h3>
           <div className="trending-list">
             {trendingMovies.slice(0, 5).map((movie) => (
               <div
@@ -54,7 +54,7 @@ const TrendingSidebar = ({
                     />
                   ) : (
                     <div className="poster-placeholder">
-                      <span>No Image</span>
+                      <span>Görsel Yok</span>
                     </div>
                   )}
                 </div>
@@ -73,7 +73,7 @@ const TrendingSidebar = ({
         </div>
 
         <div className="trending-column">
-          <h3 className="column-title">Trending TV Shows</h3>
+          <h3 className="column-title">Trend Diziler</h3>
           <div className="trending-list">
             {trendingTV.slice(0, 5).map((tvShow) => (
               <div
@@ -92,7 +92,7 @@ const TrendingSidebar = ({
                     />
                   ) : (
                     <div className="poster-placeholder">
-                      <span>No Image</span>
+                      <span>Görsel Yok</span>
                     </div>
                   )}
                 </div>

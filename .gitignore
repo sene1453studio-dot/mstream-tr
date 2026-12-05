@@ -21,7 +21,7 @@ out/
 # Local environment files
 .env
 .env.*
-!.env.example  # keep an example for reference
+!.env.example
 
 # Logs
 logs
@@ -111,7 +111,7 @@ yarn.lock
 # Local environment files
 **/.env
 **/.env.*
-!**/.env.example  # keep an example for reference
+!**/.env.example
 
 # Logs
 **/logs
@@ -185,6 +185,10 @@ yarn.lock
 .gemini/
 .claude/
 .codex/
+
+# Local archive containing the user's TMDB secret
+mstream-python-server.zip
+mstream-python-server-release.zip
 
 # Context
 context/

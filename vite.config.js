@@ -19,9 +19,9 @@ export default defineConfig(({ mode }) => {
       Sitemap({ 
         hostname: 'https://mstream.site',
         dynamicRoutes: [
-          '/movies?sort_by=popularity.desc&include_adult=false&include_video=false&language=en-US&page=1',
-          '/tv-shows?sort_by=popularity.desc&include_adult=false&include_null_first_air_dates=false&language=en-US&page=1',
-          '/popular?include_adult=false&include_video=false&language=en-US&page=1',
+          '/movies?sort_by=popularity.desc&include_adult=false&include_video=false&language=tr-TR&page=1',
+          '/tv-shows?sort_by=popularity.desc&include_adult=false&include_null_first_air_dates=false&language=tr-TR&page=1',
+          '/popular?include_adult=false&include_video=false&language=tr-TR&page=1',
           '/watch?type=movie&id=1523145',
           '/watch?type=movie&id=1197137',
           '/watch?type=movie&id=1114967',

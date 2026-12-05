@@ -1,4 +1,4 @@
-import { useCallback, useEffect, memo } from "react";
+import { useCallback, useEffect, useState, memo } from "react";
 import { useTMDB } from "../hooks/useTMDB";
 import { useLibrary } from "../context/LibraryContext";
 import {
@@ -10,8 +10,9 @@ import {
 } from "./Icons";
 
 const Modal = memo(({ item, onClose }) => {
-  const { POSTER_URL } = useTMDB();
+  const { POSTER_URL, fetchDetails } = useTMDB();
   const { isInLibrary, toggleLibrary } = useLibrary();
+  const [localizedItem, setLocalizedItem] = useState(null);
 
   const handleBackdropClick = useCallback(
     (e) => {
@@ -35,6 +36,31 @@ const Modal = memo(({ item, onClose }) => {
   const targetType =
     item?.type || item?.media_type || (item?.first_air_date ? "tv" : "movie");
 
+  useEffect(() => {
+    if (!item?.id || !targetType) return;
+
+    let isCurrent = true;
+    fetchDetails(targetType, item.id)
+      .then((details) => {
+        if (isCurrent) {
+          setLocalizedItem({
+            ...item,
+            ...details,
+            genres: item.genres,
+            cast: item.cast,
+            type: targetType,
+          });
+        }
+      })
+      .catch((error) => {
+        console.error("Failed to load localized title details:", error);
+      });
+
+    return () => {
+      isCurrent = false;
+    };
+  }, [fetchDetails, item, targetType]);
+
   const inLib = item ? isInLibrary(item.id, targetType) : false;
 
   const playButtonClick = useCallback(() => {
@@ -43,9 +69,13 @@ const Modal = memo(({ item, onClose }) => {
 
   if (!item) return null;
 
-  const title = item.title || item.name;
-  const rating = item.vote_average ? item.vote_average.toFixed(1) : null;
-  const genres = Array.isArray(item.genres) ? item.genres : [];
+  const displayItem =
+    localizedItem?.id === item.id ? localizedItem : item;
+  const title = displayItem.title || displayItem.name;
+  const rating = displayItem.vote_average
+    ? displayItem.vote_average.toFixed(1)
+    : null;
+  const genres = Array.isArray(displayItem.genres) ? displayItem.genres : [];
 
   return (
     <div
@@ -59,15 +89,15 @@ const Modal = memo(({ item, onClose }) => {
         <button
           className="modal-close"
           onClick={onClose}
-          aria-label="Close dialog"
+          aria-label="Pencereyi kapat"
         >
           <CloseIcon size={20} />
         </button>
 
         <div className="modal-body">
-          {item.poster_path ? (
+          {displayItem.poster_path ? (
             <img
-              src={`${POSTER_URL}${item.poster_path}`}
+              src={`${POSTER_URL}${displayItem.poster_path}`}
               alt={title}
               className="modal-poster"
               loading="lazy"
@@ -90,14 +120,14 @@ const Modal = memo(({ item, onClose }) => {
                   <span>{rating} / 10</span>
                 </div>
               )}
-              {item.release_date && (
+              {displayItem.release_date && (
                 <span className="genre-tag">
-                  {item.release_date.substring(0, 4)}
+                  {displayItem.release_date.substring(0, 4)}
                 </span>
               )}
-              {item.first_air_date && (
+              {displayItem.first_air_date && (
                 <span className="genre-tag">
-                  {item.first_air_date.substring(0, 4)}
+                  {displayItem.first_air_date.substring(0, 4)}
                 </span>
               )}
             </div>
@@ -113,20 +143,20 @@ const Modal = memo(({ item, onClose }) => {
             )}
 
             <p className="modal-description">
-              {item.overview || "No overview available for this title."}
+              {displayItem.overview || "Bu yapım için özet bulunamadı."}
             </p>
 
             <div className="modal-extra-info">
-              {item.cast && item.cast !== "N/A" && (
+              {displayItem.cast && displayItem.cast !== "N/A" && (
                 <div className="info-row">
-                  <strong>Cast:</strong>
-                  <span>{item.cast}</span>
+                  <strong>Oyuncular:</strong>
+                  <span>{displayItem.cast}</span>
                 </div>
               )}
               <div className="info-row">
-                <strong>Type:</strong>
-                <span style={{ textTransform: "uppercase" }}>
-                  {item.type || item.media_type || "Movie"}
+                <strong>Tür:</strong>
+                <span>
+                  {displayItem.type === "tv" || displayItem.media_type === "tv" ? "Dizi" : "Film"}
                 </span>
               </div>
             </div>
@@ -138,11 +168,11 @@ const Modal = memo(({ item, onClose }) => {
                 className="watch-btn primary"
               >
                 <PlayIcon size={18} />
-                Watch Now
+                Şimdi İzle
               </button>
               <button
                 type="button"
-                onClick={() => toggleLibrary(item)}
+                onClick={() => toggleLibrary(displayItem)}
                 className={`watch-btn ${inLib ? "primary" : "secondary"}`}
                 style={{
                   background: inLib
@@ -157,12 +187,12 @@ const Modal = memo(({ item, onClose }) => {
                 {inLib ? (
                   <>
                     <BookmarkCheckIcon size={18} />
-                    In Library
+                    Kütüphanede
                   </>
                 ) : (
                   <>
                     <BookmarkIcon size={18} />
-                    Add to Library
+                    Kütüphaneye Ekle
                   </>
                 )}
               </button>

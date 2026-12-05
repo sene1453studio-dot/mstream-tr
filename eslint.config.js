@@ -4,6 +4,7 @@ import eslintReact from "@eslint-react/eslint-plugin";
 import { defineConfig } from "eslint/config";
 
 export default defineConfig({
+  ignores: ["dist/**", "node_modules/**", ".wrangler/**"],
   files: ["**/*.{js,jsx}"],
 
   extends: [

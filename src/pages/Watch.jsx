@@ -26,64 +26,64 @@ const Watch = () => {
 
   const servers = [
     {
-      name: "Server 1",
+      name: "Sunucu 1",
       defaultSandbox: true,
       getUrl: (s, e) =>
-        `https://api.cinezo.net/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://api.cinezo.net/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     },
     {
-      name: "Server 2",
+      name: "Sunucu 2",
       defaultSandbox: true,
       getUrl: (s, e) =>
-        `https://vidzen.fun/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://vidzen.fun/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     },
     {
-      name: "Server 3",
+      name: "Sunucu 3",
       defaultSandbox: true,
       getUrl: (s, e) =>
-        `https://player.vidzee.wtf/embed/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://player.vidzee.wtf/embed/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     },
     {
-      name: "Server 4",
+      name: "Sunucu 4",
       defaultSandbox: true,
       getUrl: (s, e) =>
-        `https://zoryva.me/embed/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
-    },,
-    {
-      name: "Server 5",
-      defaultSandbox: true,
-      getUrl: (s, e) =>
-        `https://player.cinezo.live/embed/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://zoryva.me/embed/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     },
     {
-      name: "Server 6",
+      name: "Sunucu 5",
       defaultSandbox: true,
       getUrl: (s, e) =>
-        `https://web.nxsha.app/embed/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://player.cinezo.live/embed/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     },
     {
-      name: "Server 7",
+      name: "Sunucu 6",
+      defaultSandbox: true,
+      getUrl: (s, e) =>
+        `https://web.nxsha.app/embed/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
+    },
+    {
+      name: "Sunucu 7",
       defaultSandbox: false,
       getUrl: (s, e) =>
-        `https://vidnest.fun/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://vidnest.fun/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     },
     {
-      name: "Server 8",
+      name: "Sunucu 8",
       defaultSandbox: false,
       getUrl: (s, e) =>
-        `https://www.vidy.st/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://www.vidy.st/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     },
     {
-      name: "Server 9",
+      name: "Sunucu 9",
       defaultSandbox: false,
       getUrl: (s, e) =>
-        `https://vixsrc.to/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://vixsrc.to/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     },
     {
-      name: "Server 10",
+      name: "Sunucu 10",
       defaultSandbox: false,
       getUrl: (s, e) =>
-        `https://vidcore.io/${type}/${id}/${type === "tv" ? `/${s}/${e}` : ""}`,
+        `https://vidcore.io/${type}/${id}${type === "tv" ? `/${s}/${e}` : ""}`,
     }
   ];
 
@@ -149,7 +149,7 @@ const Watch = () => {
     try {
       setLoading(true);
 
-      const contentRes = await fetch(`/api/${type}/${id}`);
+      const contentRes = await fetch(`/api/${type}/${id}?language=tr-TR&region=TR`);
       const contentData = await contentRes.json();
       setContentInfo(contentData);
 
@@ -182,7 +182,7 @@ const Watch = () => {
 
   const fetchSeasons = async () => {
     try {
-      const res = await fetch(`/api/tv/${id}`);
+      const res = await fetch(`/api/tv/${id}?language=tr-TR&region=TR`);
       const data = await res.json();
       const validSeasons = data.seasons || [];
       setSeasons(validSeasons);
@@ -198,7 +198,9 @@ const Watch = () => {
 
   const fetchEpisodes = async (seasonNumber) => {
     try {
-      const res = await fetch(`/api/tv/${id}/season/${seasonNumber}`);
+      const res = await fetch(
+        `/api/tv/${id}/season/${seasonNumber}?language=tr-TR&region=TR`,
+      );
       const data = await res.json();
       setEpisodes(data.episodes || []);
       setCurrentEpisode(1);
@@ -229,7 +231,7 @@ const Watch = () => {
       <div className="watch-page">
         <div className="loading-screen">
           <div className="loading-spinner"></div>
-          <p>Connecting to cinema stream...</p>
+          <p>Oynatıcıya bağlanılıyor...</p>
         </div>
       </div>
     );
@@ -240,10 +242,10 @@ const Watch = () => {
       <div className="watch-page">
         <div className="error-page">
           <div className="error-content">
-            <h1>Content Not Found</h1>
-            <p>The requested media stream could not be loaded.</p>
+            <h1>İçerik Bulunamadı</h1>
+            <p>İstenen içerik yüklenemedi.</p>
             <button className="back-home-btn" onClick={() => navigate("/")}>
-              <ArrowLeftIcon size={18} /> Back to Home
+              <ArrowLeftIcon size={18} /> Ana Sayfaya Dön
             </button>
           </div>
         </div>
@@ -261,7 +263,7 @@ const Watch = () => {
         <div className="watch-header-content">
           <button className="back-browse-btn" onClick={() => navigate("/")}>
             <ArrowLeftIcon size={16} />
-            Back to Browse
+            Aramaya Dön
           </button>
 
           <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
@@ -288,24 +290,24 @@ const Watch = () => {
                 borderColor: inLib ? "var(--brand-hover)" : undefined,
                 color: inLib ? "#ffffff" : undefined,
               }}
-              title={inLib ? "Remove from Library" : "Add to Library"}
+              title={inLib ? "Kütüphaneden Çıkar" : "Kütüphaneye Ekle"}
             >
               {inLib ? (
                 <>
                   <BookmarkCheckIcon size={16} />
-                  In Library
+                  Kütüphanede
                 </>
               ) : (
                 <>
                   <BookmarkIcon size={16} />
-                  Add to Library
+                  Kütüphaneye Ekle
                 </>
               )}
             </button>
 
             {type === "tv" && (
               <div className="season-episode-badge">
-                Season {currentSeason} • Episode {currentEpisode}
+                Sezon {currentSeason} • Bölüm {currentEpisode}
               </div>
             )}
           </div>
@@ -315,14 +317,14 @@ const Watch = () => {
       {/* Modern Breadcrumb */}
       <div className="breadcrumb">
         <span style={{ cursor: "pointer" }} onClick={() => navigate("/")}>
-          Home
+          Ana Sayfa
         </span>
         <span className="breadcrumb-separator">/</span>
         <span
           style={{ cursor: "pointer" }}
           onClick={() => navigate(type === "movie" ? "/movies" : "/tv-shows")}
         >
-          {type === "movie" ? "Movies" : "TV Shows"}
+          {type === "movie" ? "Filmler" : "Diziler"}
         </span>
         <span className="breadcrumb-separator">/</span>
         <span className="breadcrumb-current">{title}</span>
@@ -337,7 +339,7 @@ const Watch = () => {
                 src={getVideoUrl()}
                 className="video-player"
                 allowFullScreen
-                title="Video Player"
+                title="Video Oynatıcı"
                 key={`${currentServer}-${currentSeason}-${currentEpisode}-${isSandboxEnabled}`}
                 sandbox={
                   isSandboxEnabled
@@ -360,7 +362,7 @@ const Watch = () => {
                 </h3>
                 <p className="content-overview">
                   {contentInfo?.overview ||
-                    "No overview description available for this title."}
+                    "Bu yapım için özet bulunamadı."}
                 </p>
               </div>
 
@@ -378,7 +380,7 @@ const Watch = () => {
                     className="section-title"
                     style={{ margin: 0, cursor: "pointer" }}
                   >
-                    Select Server
+                    Sunucu Seç
                   </label>
                   <button
                     type="button"
@@ -401,10 +403,10 @@ const Watch = () => {
                       color: isSandboxEnabled ? "#4ade80" : "#f87171",
                       transition: "all var(--transition-fast, 0.2s ease)",
                     }}
-                    title="Sandbox blocks popups and redirects. Some servers require sandbox to be disabled to play."
+                    title="Güvenli alan açılır pencereleri ve yönlendirmeleri engeller. Bazı sunucular için kapatılması gerekebilir."
                   >
                     <span>
-                      {isSandboxEnabled ? "🛡️ Sandbox: ON" : "⚠️ Sandbox: OFF"}
+                      {isSandboxEnabled ? "🛡️ Güvenli Alan: Açık" : "⚠️ Güvenli Alan: Kapalı"}
                     </span>
                   </button>
                 </div>
@@ -418,7 +420,7 @@ const Watch = () => {
                   {servers.map((server, index) => (
                     <option key={server.name} value={index}>
                       {server.name}{" "}
-                      {server.defaultSandbox ? "🛡️ (Sandbox)" : "⚠️ (No Sandbox)"}
+                      {server.defaultSandbox ? "🛡️ Güvenli" : "⚠️ Standart"}
                     </option>
                   ))}
                 </select>
@@ -430,7 +432,7 @@ const Watch = () => {
           {type === "tv" && (
             <div className="episode-section">
               <div className="season-selector">
-                <label htmlFor="seasonSelect">Select Season</label>
+                <label htmlFor="seasonSelect">Sezon Seç</label>
                 <select
                   id="seasonSelect"
                   value={currentSeason}
@@ -442,14 +444,14 @@ const Watch = () => {
                       key={season.season_number}
                       value={season.season_number}
                     >
-                      {season.name} ({season.episode_count} episodes)
+                      {season.name} ({season.episode_count} bölüm)
                     </option>
                   ))}
                 </select>
               </div>
 
               <div className="episodes-grid">
-                <h4 className="episodes-title">Episodes</h4>
+                <h4 className="episodes-title">Bölümler</h4>
                 <div className="episodes-list">
                   {episodes.map((episode) => {
                     const isCurrentEp =
@@ -491,7 +493,7 @@ const Watch = () => {
                               >
                                 <CalendarIcon size={12} />
                                 {new Date(episode.air_date).toLocaleDateString(
-                                  undefined,
+                                  "tr-TR",
                                   {
                                     year: "numeric",
                                     month: "short",
@@ -513,7 +515,7 @@ const Watch = () => {
 
         {/* Visual Recommendations Sidebar */}
         <aside className="recommendations-sidebar">
-          <h3 className="section-title">Recommended</h3>
+          <h3 className="section-title">Benzer İçerikler</h3>
           <div className="recommendations-list">
             {recommendations.length > 0 ? (
               recommendations.map((rec) => (

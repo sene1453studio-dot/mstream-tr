@@ -14,7 +14,7 @@ import {
 import "./Library.css";
 
 const Library = () => {
-  const { library, clearLibrary, removeFromLibrary } = useLibrary();
+  const { library, clearLibrary } = useLibrary();
   const [activeTab, setActiveTab] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedItem, setSelectedItem] = useState(null);
@@ -84,7 +84,7 @@ const Library = () => {
   const handleClearAll = () => {
     if (
       window.confirm(
-        "Are you sure you want to clear all saved titles from your library?",
+        "Kütüphanenizdeki tüm kayıtlı yapımlar silinsin mi?",
       )
     ) {
       clearLibrary();
@@ -94,10 +94,9 @@ const Library = () => {
   return (
     <div className="library-page">
       <div className="page-header catalog-header">
-        <h1>My Library</h1>
+        <h1>Kütüphanem</h1>
         <p>
-          Your personal collection of saved movies, TV shows, and anime. Safely
-          preserved in your browser without requiring an account.
+          Kaydettiğiniz film, dizi ve animeler. Hesap gerektirmeden tarayıcınızda saklanır.
         </p>
 
         {/* Centered Tab Filter Pill */}
@@ -105,7 +104,7 @@ const Library = () => {
           <div
             className="library-tabs"
             role="tablist"
-            aria-label="Filter library titles"
+            aria-label="Kütüphane içeriklerini filtrele"
           >
             <button
               type="button"
@@ -114,7 +113,7 @@ const Library = () => {
               role="tab"
               aria-selected={activeTab === "all"}
             >
-              All ({library.length})
+              Tümü ({library.length})
             </button>
             <button
               type="button"
@@ -124,7 +123,7 @@ const Library = () => {
               aria-selected={activeTab === "movie"}
             >
               <FilmIcon size={16} />
-              Movies ({moviesCount})
+              Filmler ({moviesCount})
             </button>
             <button
               type="button"
@@ -134,7 +133,7 @@ const Library = () => {
               aria-selected={activeTab === "tv"}
             >
               <TvIcon size={16} />
-              TV Shows ({tvCount})
+              Diziler ({tvCount})
             </button>
           </div>
         </div>
@@ -146,7 +145,7 @@ const Library = () => {
               <SearchIcon size={16} className="library-search-icon" />
               <input
                 type="text"
-                placeholder="Filter saved titles..."
+                placeholder="Kayıtlı yapımlarda ara..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="library-search-input"
@@ -156,7 +155,7 @@ const Library = () => {
                   type="button"
                   onClick={() => setSearchQuery("")}
                   className="library-search-clear"
-                  aria-label="Clear filter"
+                  aria-label="Filtreyi temizle"
                 >
                   <CloseIcon size={14} />
                 </button>
@@ -167,10 +166,10 @@ const Library = () => {
               type="button"
               className="library-clear-btn"
               onClick={handleClearAll}
-              title="Clear entire library"
+              title="Kütüphaneyi tamamen temizle"
             >
               <TrashIcon size={16} />
-              Clear All
+              Tümünü Temizle
             </button>
           </div>
         )}
@@ -182,24 +181,23 @@ const Library = () => {
             <div className="empty-icon-wrap">
               <BookmarkIcon size={44} />
             </div>
-            <h2>Your Library is Empty</h2>
+            <h2>Kütüphaneniz Boş</h2>
             <p>
-              Tap the bookmark icon on any movie, series, or hero banner to add
-              titles to your watchlist for instant access anytime.
+              Bir film veya dizi kartındaki yer imi simgesine dokunarak yapımı izleme listesine ekleyin.
             </p>
             <Link to="/" className="btn btn-primary explore-btn">
-              Explore Trending Titles
+              Popüler Yapımları Keşfet
             </Link>
           </div>
         ) : displayedItems.length === 0 ? (
           <div className="library-empty-search">
-            <p>No saved titles match "{searchQuery}"</p>
+            <p>"{searchQuery}" ile eşleşen kayıtlı yapım bulunamadı</p>
             <button
               type="button"
               onClick={() => setSearchQuery("")}
               className="btn btn-secondary"
             >
-              Clear Filter
+              Filtreyi Temizle
             </button>
           </div>
         ) : (

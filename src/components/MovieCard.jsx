@@ -59,8 +59,8 @@ const MovieCard = ({ item, onClick }) => {
           type="button"
           className={`card-bookmark-btn ${inLib ? "in-library" : ""}`}
           onClick={handleBookmarkClick}
-          aria-label={inLib ? "Remove from Library" : "Add to Library"}
-          title={inLib ? "Remove from Library" : "Add to Library"}
+          aria-label={inLib ? "Kütüphaneden Çıkar" : "Kütüphaneye Ekle"}
+          title={inLib ? "Kütüphaneden Çıkar" : "Kütüphaneye Ekle"}
         >
           {inLib ? <BookmarkCheckIcon size={15} /> : <BookmarkIcon size={15} />}
         </button>
@@ -73,7 +73,7 @@ const MovieCard = ({ item, onClick }) => {
             aria-hidden="true"
           >
             <PlayIcon size={14} />
-            Play
+            İzle
           </button>
         </div>
       </div>

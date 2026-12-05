@@ -77,7 +77,7 @@ const SearchModal = ({
         <button
           className="modal-close"
           onClick={handleClose}
-          aria-label="Close search"
+          aria-label="Aramayı kapat"
         >
           <CloseIcon size={20} />
         </button>
@@ -97,7 +97,7 @@ const SearchModal = ({
           <input
             ref={inputRef}
             type="text"
-            placeholder="Search movies, TV series, anime..."
+            placeholder="Film, dizi veya anime ara..."
             value={query}
             onChange={handleInputChange}
             className="navbar-search-input"
@@ -127,7 +127,7 @@ const SearchModal = ({
             </div>
           ) : query && !isSearching ? (
             <div className="search-no-results">
-              <p>No titles found matching "{query}"</p>
+              <p>"{query}" ile eşleşen sonuç bulunamadı</p>
             </div>
           ) : query && isSearching ? (
             <div className="search-loading">
@@ -135,11 +135,11 @@ const SearchModal = ({
                 className="loading-spinner"
                 style={{ margin: "0 auto 12px" }}
               ></div>
-              <p>Searching titles...</p>
+              <p>İçerikler aranıyor...</p>
             </div>
           ) : (
             <div className="search-no-results">
-              <p>Start typing to search across movies, TV shows, and anime</p>
+              <p>Film, dizi ve anime aramak için yazmaya başlayın</p>
             </div>
           )}
         </div>

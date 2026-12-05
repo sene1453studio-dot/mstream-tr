@@ -68,7 +68,7 @@ const BannerSlider = ({ movies, onItemClick }) => {
                 <div className="now-playing-overlay">
                   <span className="now-playing-badge">
                     <span className="now-playing-dot" />
-                    Now Showing
+                    Gösterimde
                   </span>
                 </div>
 
@@ -93,7 +93,7 @@ const BannerSlider = ({ movies, onItemClick }) => {
                     className="btn btn-primary"
                   >
                     <PlayIcon size={18} />
-                    Play Now
+                    İzle
                   </a>
                   <button
                     type="button"
@@ -101,23 +101,23 @@ const BannerSlider = ({ movies, onItemClick }) => {
                     onClick={() => onItemClick(currentMovie)}
                   >
                     <InfoIcon size={18} />
-                    More Info
+                    Ayrıntılar
                   </button>
                   <button
                     type="button"
                     className={`btn ${inLib ? "btn-primary" : "btn-secondary"}`}
                     onClick={() => toggleLibrary(currentMovie)}
-                    title={inLib ? "Remove from Library" : "Add to Library"}
+                    title={inLib ? "Kütüphaneden Çıkar" : "Kütüphaneye Ekle"}
                   >
                     {inLib ? (
                       <>
                         <BookmarkCheckIcon size={18} />
-                        In Library
+                        Kütüphanede
                       </>
                     ) : (
                       <>
                         <BookmarkIcon size={18} />
-                        Add to Library
+                        Kütüphaneye Ekle
                       </>
                     )}
                   </button>

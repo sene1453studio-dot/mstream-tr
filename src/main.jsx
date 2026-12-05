@@ -5,6 +5,8 @@ import "./styles/globals.css";
 import "./styles/pages.css";
 import "./styles/components.css";
 
+document.documentElement.lang = "tr";
+
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <App />

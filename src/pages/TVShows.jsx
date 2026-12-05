@@ -23,7 +23,7 @@ const TVShows = () => {
     include_adult: searchParams.get("include_adult") === "true" || false,
     include_null_first_air_dates:
       searchParams.get("include_null_first_air_dates") === "true" || false,
-    language: searchParams.get("language") || "en-US",
+    language: searchParams.get("language") || "tr-TR",
     page: parseInt(searchParams.get("page")) || 1,
     first_air_date_year: searchParams.get("first_air_date_year")
       ? parseInt(searchParams.get("first_air_date_year"))
@@ -98,7 +98,7 @@ const TVShows = () => {
       sort_by: "popularity.desc",
       include_adult: false,
       include_null_first_air_dates: false,
-      language: "en-US",
+      language: "tr-TR",
       page: 1,
     });
   };
@@ -106,10 +106,8 @@ const TVShows = () => {
   return (
     <div className="tv-shows-page">
       <div className="page-header">
-        <h1>TV Series</h1>
-        <p>
-          Binge-worthy shows, anime, and trending international drama series
-        </p>
+        <h1>Dizi ve Programlar</h1>
+        <p>Popüler diziler, animeler ve güncel yapımlar</p>
         <div className="clear-filters-container">
           <button
             type="button"
@@ -117,7 +115,7 @@ const TVShows = () => {
             onClick={clearFilters}
           >
             <CloseIcon size={14} />
-            Clear All Filters
+            Tüm Filtreleri Temizle
           </button>
         </div>
       </div>
@@ -125,16 +123,16 @@ const TVShows = () => {
       <div className="filters-section">
         <div className="filter-row">
           <div className="filter-group">
-            <label htmlFor="tvSortBySelect">Sort By</label>
+            <label htmlFor="tvSortBySelect">Sırala</label>
             <select
               id="tvSortBySelect"
               value={filters.sort_by}
               onChange={(e) => handleFilterChange({ sort_by: e.target.value })}
             >
-              <option value="popularity.desc">Popularity (High to Low)</option>
-              <option value="popularity.asc">Popularity (Low to High)</option>
-              <option value="vote_average.desc">Rating (Highest First)</option>
-              <option value="vote_average.asc">Rating (Lowest First)</option>
+              <option value="popularity.desc">Popülerlik (Çoktan Az)</option>
+              <option value="popularity.asc">Popülerlik (Azdan Çok)</option>
+              <option value="vote_average.desc">Puana Göre (Yüksek)</option>
+              <option value="vote_average.asc">Puana Göre (Düşük)</option>
               <option value="first_air_date.desc">
                 First Air Date (Newest)
               </option>
@@ -145,7 +143,7 @@ const TVShows = () => {
           </div>
 
           <div className="filter-group">
-            <label htmlFor="tvYearSelect">First Air Year</label>
+            <label htmlFor="tvYearSelect">İlk Yayın Yılı</label>
             <select
               id="tvYearSelect"
               value={filters.first_air_date_year || ""}
@@ -157,7 +155,7 @@ const TVShows = () => {
                 })
               }
             >
-              <option value="">All Years</option>
+              <option value="">Tüm Yıllar</option>
               {Array.from(
                 { length: new Date().getFullYear() - 1930 + 1 },
                 (_, i) => new Date().getFullYear() - i,
@@ -170,7 +168,7 @@ const TVShows = () => {
           </div>
 
           <div className="filter-group">
-            <label htmlFor="tvGenreSelect">Genre</label>
+            <label htmlFor="tvGenreSelect">Tür</label>
             <select
               id="tvGenreSelect"
               value={filters.with_genres || ""}
@@ -180,7 +178,7 @@ const TVShows = () => {
                 })
               }
             >
-              <option value="">All Genres</option>
+              <option value="">Tüm Türler</option>
               {Array.from(tvGenres.entries()).map(([id, name]) => (
                 <option key={id} value={id}>
                   {name}
@@ -190,7 +188,7 @@ const TVShows = () => {
           </div>
 
           <div className="filter-group">
-            <label htmlFor="tvStatusSelect">Show Status</label>
+            <label htmlFor="tvStatusSelect">Dizi Durumu</label>
             <select
               id="tvStatusSelect"
               value={filters.with_status || ""}
@@ -200,12 +198,12 @@ const TVShows = () => {
                 })
               }
             >
-              <option value="">All Statuses</option>
-              <option value="0">Returning Series</option>
-              <option value="1">Planned</option>
-              <option value="2">In Production</option>
-              <option value="3">Ended</option>
-              <option value="4">Cancelled</option>
+              <option value="">Tüm Durumlar</option>
+              <option value="0">Devam Ediyor</option>
+              <option value="1">Planlandı</option>
+              <option value="2">Yapım Aşamasında</option>
+              <option value="3">Sona Erdi</option>
+              <option value="4">İptal Edildi</option>
               <option value="5">Pilot</option>
             </select>
           </div>
@@ -215,13 +213,13 @@ const TVShows = () => {
       {loading ? (
         <div className="loading-screen" style={{ minHeight: "350px" }}>
           <div className="loading-spinner"></div>
-          <p>Loading TV series...</p>
+          <p>Diziler yükleniyor...</p>
         </div>
       ) : (
         <>
           <div className="content-rows">
             <MovieRow
-              title={`TV Series (Page ${filters.page})`}
+              title={`Diziler (${filters.page}. Sayfa)`}
               items={tvShows}
               onItemClick={handleItemClick}
             />
@@ -232,23 +230,23 @@ const TVShows = () => {
               type="button"
               disabled={filters.page === 1}
               onClick={() => handlePageChange(filters.page - 1)}
-              aria-label="Previous page"
+              aria-label="Önceki sayfa"
             >
               <ChevronLeftIcon size={16} />
-              Previous
+              Önceki
             </button>
 
             <span>
-              Page <strong>{filters.page}</strong> of {totalPages}
+              Sayfa <strong>{filters.page}</strong> / {totalPages}
             </span>
 
             <button
               type="button"
               disabled={filters.page === totalPages}
               onClick={() => handlePageChange(filters.page + 1)}
-              aria-label="Next page"
+              aria-label="Sonraki sayfa"
             >
-              Next
+              Sonraki
               <ChevronRightIcon size={16} />
             </button>
           </div>

@@ -124,32 +124,32 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
 
         <div className="navbar-links">
           <Link to="/" className={`nav-link ${isCurrent("/") ? "active" : ""}`}>
-            Home
+            Ana Sayfa
           </Link>
           <Link
             to="/tv-shows"
             className={`nav-link ${isCurrent("/tv-shows") ? "active" : ""}`}
           >
-            TV Shows
+            Diziler
           </Link>
           <Link
             to="/movies"
             className={`nav-link ${isCurrent("/movies") ? "active" : ""}`}
           >
-            Movies
+            Filmler
           </Link>
           <Link
             to="/popular"
             className={`nav-link ${isCurrent("/popular") ? "active" : ""}`}
           >
-            Popular
+            Popüler
           </Link>
           <Link
             to="/library"
             className={`nav-link ${isCurrent("/library") ? "active" : ""}`}
           >
             <BookmarkIcon size={16} />
-            Library
+            Kütüphane
             {libraryCount > 0 && (
               <span className="nav-badge">{libraryCount}</span>
             )}
@@ -165,21 +165,21 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
             </span>
             <input
               type="text"
-              placeholder="Search movies and TV shows..."
+              placeholder="Film ve dizi ara..."
               value={searchQuery}
               onChange={handleInputChange}
               onFocus={handleInputFocus}
               onBlur={handleSearchBlur}
               className="navbar-search-input"
               autoComplete="off"
-              aria-label="Search movies and TV shows"
+              aria-label="Film ve dizi ara"
             />
             {searchQuery && (
               <button
                 type="button"
                 className="search-clear-btn"
                 onClick={handleClearSearch}
-                aria-label="Clear search query"
+                aria-label="Aramayı temizle"
               >
                 <CloseIcon size={16} />
               </button>
@@ -205,7 +205,7 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
                             />
                           ) : (
                             <div className="poster-placeholder">
-                              <span>No Image</span>
+                              <span>Görsel Yok</span>
                             </div>
                           )}
                         </div>
@@ -247,11 +247,11 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
                     ))
                   ) : isSearching ? (
                     <div className="search-loading">
-                      <p>Searching titles...</p>
+                      <p>İçerikler aranıyor...</p>
                     </div>
                   ) : (
                     <div className="search-no-results">
-                      <p>No titles found for "{searchQuery}"</p>
+                      <p>"{searchQuery}" için sonuç bulunamadı</p>
                     </div>
                   )}
                 </div>
@@ -263,7 +263,7 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
         <button
           className={`menu-toggle ${isMenuOpen ? "open" : ""}`}
           onClick={toggleMenu}
-          aria-label="Toggle navigation menu"
+          aria-label="Gezinme menüsünü aç"
           aria-expanded={isMenuOpen}
         >
           <span></span>
@@ -273,11 +273,11 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
 
         <div className={`side-menu ${isMenuOpen ? "open" : ""}`}>
           <div className="side-menu-header">
-            <h3>Menu</h3>
+            <h3>Menü</h3>
             <button
               className="close-menu"
               onClick={closeMenu}
-              aria-label="Close menu"
+              aria-label="Menüyü kapat"
             >
               <CloseIcon size={18} />
             </button>
@@ -288,7 +288,7 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
               className={`nav-link ${isCurrent("/") ? "active" : ""}`}
               onClick={closeMenu}
             >
-              Home
+              Ana Sayfa
             </Link>
             <Link
               to="/tv-shows"
@@ -296,7 +296,7 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
               onClick={closeMenu}
             >
               <TvIcon size={18} />
-              TV Shows
+              Diziler
             </Link>
             <Link
               to="/movies"
@@ -304,7 +304,7 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
               onClick={closeMenu}
             >
               <FilmIcon size={18} />
-              Movies
+              Filmler
             </Link>
             <Link
               to="/popular"
@@ -312,7 +312,7 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
               onClick={closeMenu}
             >
               <FlameIcon size={18} fill="currentColor" />
-              Popular
+              Popüler
             </Link>
             <Link
               to="/library"
@@ -320,7 +320,7 @@ const Navbar = ({ onSearch, searchResults, onItemClick, isSearching }) => {
               onClick={closeMenu}
             >
               <BookmarkIcon size={18} />
-              Library
+              Kütüphane
               {libraryCount > 0 && (
                 <span className="nav-badge">{libraryCount}</span>
               )}

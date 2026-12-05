@@ -90,7 +90,7 @@ export const useTMDB = () => {
   const fetchNowPlaying = useCallback(async () => {
     try {
       const url = buildUrl("/movie/now_playing", {
-        language: "en-US",
+        language: "tr-TR",
         page: 1,
       });
       const data = await safeFetch(url, CACHE_TTL.MEDIUM);
@@ -104,7 +104,9 @@ export const useTMDB = () => {
   const fetchTrending = useCallback(
     async (type, timeWindow = "week") => {
       try {
-        const url = buildUrl(`/trending/${type}/${timeWindow}`);
+        const url = buildUrl(`/trending/${type}/${timeWindow}`, {
+          language: "tr-TR",
+        });
         const data = await safeFetch(url, CACHE_TTL.MEDIUM);
         return data.results || [];
       } catch (error) {
@@ -121,6 +123,7 @@ export const useTMDB = () => {
         with_genres: 16,
         with_keywords: 210024,
         sort_by: "popularity.desc",
+        language: "tr-TR",
       });
       const data = await safeFetch(url, CACHE_TTL.MEDIUM);
       return data.results || [];
@@ -138,7 +141,7 @@ export const useTMDB = () => {
         const url = buildUrl("/search/multi", {
           query: query.trim(),
           include_adult: false,
-          language: "en-US",
+          language: "tr-TR",
         });
 
         const data = await safeFetch(url, CACHE_TTL.SHORT);
@@ -160,7 +163,9 @@ export const useTMDB = () => {
   const fetchCredits = useCallback(
     async (type, id) => {
       try {
-        const url = buildUrl(`/${type}/${id}/credits`);
+        const url = buildUrl(`/${type}/${id}/credits`, {
+          language: "tr-TR",
+        });
         const data = await safeFetch(url, CACHE_TTL.LONG);
         return data.cast?.slice(0, 4).map((actor) => actor.name) || [];
       } catch (error) {
@@ -174,7 +179,9 @@ export const useTMDB = () => {
   const fetchSeasonEpisodes = useCallback(
     async (tvId, seasonNumber) => {
       try {
-        const url = buildUrl(`/tv/${tvId}/season/${seasonNumber}`);
+        const url = buildUrl(`/tv/${tvId}/season/${seasonNumber}`, {
+          language: "tr-TR",
+        });
         const data = await safeFetch(url, CACHE_TTL.LONG);
         return data.episodes || [];
       } catch (error) {
@@ -188,10 +195,27 @@ export const useTMDB = () => {
   const fetchTVDetails = useCallback(
     async (tvId) => {
       try {
-        const url = buildUrl(`/tv/${tvId}`);
+        const url = buildUrl(`/tv/${tvId}`, {
+          language: "tr-TR",
+        });
         return await safeFetch(url, CACHE_TTL.LONG);
       } catch (error) {
         console.error("Failed to fetch TV details:", error);
+        throw error;
+      }
+    },
+    [buildUrl, safeFetch],
+  );
+
+  const fetchDetails = useCallback(
+    async (type, id) => {
+      try {
+        return await safeFetch(
+          buildUrl(`/${type}/${id}`, { language: "tr-TR" }),
+          CACHE_TTL.LONG,
+        );
+      } catch (error) {
+        console.error(`Failed to fetch ${type} details:`, error);
         throw error;
       }
     },
@@ -205,7 +229,7 @@ export const useTMDB = () => {
           sort_by: "popularity.desc",
           include_adult: false,
           include_video: false,
-          language: "en-US",
+          language: "tr-TR",
           page: 1,
           ...params,
         });
@@ -226,7 +250,7 @@ export const useTMDB = () => {
           sort_by: "popularity.desc",
           include_adult: false,
           include_null_first_air_dates: false,
-          language: "en-US",
+          language: "tr-TR",
           page: 1,
           ...params,
         });
@@ -243,7 +267,9 @@ export const useTMDB = () => {
   const fetchMovieRecommendations = useCallback(
     async (movieId) => {
       try {
-        const url = buildUrl(`/movie/${movieId}/recommendations`);
+        const url = buildUrl(`/movie/${movieId}/recommendations`, {
+          language: "tr-TR",
+        });
         const data = await safeFetch(url, CACHE_TTL.LONG);
         return data.results || [];
       } catch (error) {
@@ -257,7 +283,9 @@ export const useTMDB = () => {
   const fetchTVRecommendations = useCallback(
     async (tvId) => {
       try {
-        const url = buildUrl(`/tv/${tvId}/recommendations`);
+        const url = buildUrl(`/tv/${tvId}/recommendations`, {
+          language: "tr-TR",
+        });
         const data = await safeFetch(url, CACHE_TTL.LONG);
         return data.results || [];
       } catch (error) {
@@ -304,6 +332,7 @@ export const useTMDB = () => {
     fetchCredits,
     fetchSeasonEpisodes,
     fetchTVDetails,
+    fetchDetails,
     fetchDiscoverMovies,
     fetchDiscoverTV,
     fetchMovieRecommendations,

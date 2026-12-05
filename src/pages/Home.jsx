@@ -124,7 +124,7 @@ const Home = () => {
     return (
       <div className="loading-screen">
         <div className="loading-spinner"></div>
-        <p>Loading curated cinema...</p>
+        <p>Seçkin içerikler yükleniyor...</p>
       </div>
     );
   }
@@ -144,7 +144,7 @@ const Home = () => {
         <div
           className="time-window-toggle"
           role="tablist"
-          aria-label="Trending period selection"
+          aria-label="Trend dönemi seçimi"
         >
           <button
             type="button"
@@ -153,7 +153,7 @@ const Home = () => {
             role="tab"
             aria-selected={timeWindow === "week"}
           >
-            This Week
+            Bu Hafta
           </button>
           <button
             type="button"
@@ -162,7 +162,7 @@ const Home = () => {
             role="tab"
             aria-selected={timeWindow === "day"}
           >
-            Today
+            Bugün
           </button>
         </div>
       </div>
@@ -173,7 +173,7 @@ const Home = () => {
           {trendingMovies.length > 0 && (
             <div className="trending-column">
               <MovieRow
-                title={`Trending Movies (${timeWindow === "day" ? "Today" : "This Week"})`}
+                title={`Trend Filmler (${timeWindow === "day" ? "Bugün" : "Bu Hafta"})`}
                 items={trendingMovies.slice(0, 15)}
                 onItemClick={handleItemClick}
                 columns={3}
@@ -184,7 +184,7 @@ const Home = () => {
           {trendingTV.length > 0 && (
             <div className="trending-column">
               <MovieRow
-                title={`Trending TV Shows (${timeWindow === "day" ? "Today" : "This Week"})`}
+                title={`Trend Diziler (${timeWindow === "day" ? "Bugün" : "Bu Hafta"})`}
                 items={trendingTV.slice(0, 15)}
                 onItemClick={handleItemClick}
                 columns={3}
@@ -196,7 +196,7 @@ const Home = () => {
         {/* Trending Anime Row */}
         {trendingAnime.length > 0 && (
           <MovieRow
-            title="Trending Anime"
+            title="Trend Animeler"
             items={trendingAnime}
             onItemClick={handleItemClick}
           />
